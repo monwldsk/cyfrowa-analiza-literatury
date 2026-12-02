@@ -239,7 +239,8 @@
             overflow: hidden;
             display: grid;
             grid-template-columns: minmax(0, 0.95fr) minmax(230px, 1.05fr);
-            gap: 16px;
+            grid-template-rows: auto 1fr;
+            gap: 8px 16px;
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
             background:
@@ -273,18 +274,26 @@
             z-index: 2;
             display: flex;
             flex-direction: column;
-            padding: 28px 0 28px 28px;
+            padding: 0 0 28px 28px;
             min-width: 0;
         }
 
         .project-meta {
+            grid-column: 1 / -1;
+            position: relative;
+            z-index: 3;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            align-content: flex-start;
+            gap: 6px;
+            min-width: 0;
+            padding: 24px 28px 0;
         }
 
         .project-number {
+            flex: 0 0 auto;
+            margin-right: 2px;
             color: var(--blue);
             font-family: Georgia, "Times New Roman", serif;
             font-size: 20px;
@@ -294,13 +303,16 @@
             display: inline-flex;
             align-items: center;
             min-height: 28px;
-            padding: 0 13px;
+            padding: 0 9px;
+            flex: 0 0 auto;
+            max-width: 100%;
+            white-space: nowrap;
             border-radius: 999px;
             background: #edf4ff;
             color: var(--blue);
             font-size: 10px;
             font-weight: 850;
-            letter-spacing: 0.11em;
+            letter-spacing: 0.045em;
             text-transform: uppercase;
         }
 
@@ -315,7 +327,7 @@
         }
 
         .project-card h3 {
-            margin: 16px 0 7px;
+            margin: 8px 0 7px;
             color: var(--navy);
             font-family: Georgia, "Times New Roman", serif;
             font-size: 1.6em;
@@ -348,7 +360,7 @@
             min-height: 100%;
             display: grid;
             place-items: center;
-            padding: 18px 18px 18px 0;
+            padding: 0 18px 18px 0;
         }
 
         /* .project-visual::before {
@@ -577,13 +589,18 @@
             }
 
             .project-card {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto auto 1fr;
                 padding-bottom: 82px;
+            }
+
+            .project-meta {
+                padding: 24px 24px 0;
             }
 
             .project-copy {
                 position: static;
-                padding: 24px 24px 0;
+                padding: 0 24px;
             }
 
             .project-card .card-action {
@@ -642,6 +659,11 @@
                 margin-left: 7px;
             }
 
+            .project-meta {
+                padding-inline: 18px;
+                gap: 5px;
+            }
+
             .project-card h3 {
                 font-size: 31px;
             }
@@ -698,11 +720,12 @@
         </section>
         <section class="page-shell projects" aria-label="Lista narzędzi" id="narzedzia">
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">01</span>
+                    <span class="tag">Poetyka dramatu</span>
+                    <span class="tag">Stylometria</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">01</span>
-                        <span class="tag">Poetyka dramatu</span>
-                    </div>
                     <h3>Analiza dramatu</h3>
                     <p>
                         Cyfrowa analiza dramatologiczno-wersologiczna z elementami stylometrii (formaty TXT
@@ -721,11 +744,13 @@
                 </div>
             </article>
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">02</span>
+                    <span class="tag">Wersologia</span>
+                    <span class="tag">Fonologia</span>
+                    <span class="tag">Lingwistyka kwantytatywna</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">02</span>
-                        <span class="tag">Wersologia & fonologia</span>
-                    </div>
                     <h3>Profil foniczny ośrodków sylabicznych w&nbsp;obrębie wersu</h3>
                     <p>
                         Narzędzie do analizy związków między pozycją sylaby w wersie a&nbsp;profilem artykulacyjnym
@@ -748,11 +773,13 @@
                 </div>
             </article>
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">03</span>
+                    <span class="tag">Fonetyka</span>
+                    <span class="tag">Fonologia</span>
+                    <span class="tag">Lingwistyka kwantytatywna</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">03</span>
-                        <span class="tag">Fonetyka & Fonologia</span>
-                    </div>
                     <h3>Profil foniczny ośrodków sylabicznych w&nbsp;obrębie zdania</h3>
                     <p>
                         Narzędzie do analizy związków między pozycją sylaby w zdaniu a&nbsp;profilem artykulacyjnym
@@ -775,11 +802,12 @@
                 </div>
             </article>
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">04</span>
+                    <span class="tag">Lektura anagramatyczna</span>
+                    <span class="tag">Gry foniczne</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">04</span>
-                        <span class="tag">Anagramy de Saussure’a</span>
-                    </div>
                     <h3>Ślady słowa</h3>
                     <p>
                         Cyfrowy eksperyment inspirowany hipotezą Ferdinanda de Saussure’a: wykrywanie rozproszonych
@@ -799,11 +827,13 @@
             </article>
 
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">05</span>
+                    <span class="tag">Wersologia</span>
+                    <span class="tag">Poetyka</span>
+                    <span class="tag">Gra edukacyjna</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">05</span>
-                        <span class="tag">Wersologia</span>
-                    </div>
                     <h3>Analiza wersyfikacji</h3>
                     <p>
                         Narzędzie dydaktyczne do nauki wersologii: rodzajów wiersza, strof, stóp metrycznych itd.
@@ -827,11 +857,11 @@
                 </div>
             </article>
             <article class="project-card">
+                <div class="project-meta">
+                    <span class="project-number">06</span>
+                    <span class="tag">Rymy</span>
+                </div>
                 <div class="project-copy">
-                    <div class="project-meta">
-                        <span class="project-number">06</span>
-                        <span class="tag">Rymy</span>
-                    </div>
                     <h3>Słownik rymów</h3>
                     <p>
                         Wyszukuj rymy, warianty homofoniczne, fonetyczne powiązania.
